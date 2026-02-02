@@ -1,0 +1,18 @@
+﻿
+@{
+    ViewBag.Title = "YeniMusteri";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div style="background-color:darkgray ; width:contain ;height:60px; border-radius:25px ; padding-top:1px; text-align:center ; margin-bottom:10px; margin-top:75px ">
+    <h2 style="color:navy;">Yeni Müşteri</h2>
+</div>
+
+
+<form class="form-group" method="post">
+    <div>Müşteri Adı</div>
+    <input type="text" name="MusteriAd" class="form-control"/>
+    <div>Müşteri Soyadı</div>
+    <input type="text" name="MusteriSoyad" class="form-control" />
+    <button id="btnKaydet" class="btn btn-info" style="margin-top:15px">Kaydet</button>
+</form>

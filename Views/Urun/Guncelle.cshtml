@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "Guncelle";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+<div style=" font-size: 30px; font-weight: bold; margin-bottom: 20px; color:mediumblue;
+ background-color: gray; padding: 20px; text-align: center;border-radius:10px">
+    <h2 >Ürün Güncelle</h2>
+</div>
+
+
+<form class="form-group" method="post">
+    <div>Ürün Adı</div>
+    <input type="text" name="UrunAd" class="form-control" />
+    <div>Marka</div>
+    <input type="text" name="Marka" class="form-control" />
+    <div>Kategori</div>
+    @Html.DropDownList(
+    "UrunKategori", 
+    ViewBag.Kategoriler as List<SelectListItem>,
+    "Kategori Seçiniz",
+    new { @class = "form-control" }
+)
+    <div>Fiyat</div>
+    <input type="text" name="Fiyat" class="form-control" />
+    <div>Stok</div>
+    <input type="text" name="Stok" class="form-control" />
+
+    <button id="btnKaydet" class="btn btn-info" style="margin-top:15px">Kaydet</button>
+
+</form>
+
+

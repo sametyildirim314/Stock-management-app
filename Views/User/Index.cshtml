@@ -1,0 +1,192 @@
+﻿
+
+
+@using DBStok.Models.Entity
+
+@model List<Urunler>
+
+
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Listesi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 60%;
+        }
+
+        .modern-table {
+            width: 60%;
+            border-collapse: collapse;
+        }
+
+            .modern-table th, .modern-table td {
+                padding: 12px 15px;
+                text-align: left;
+            }
+
+            .modern-table thead {
+                background-color: #007BFF;
+                color: white;
+            }
+
+            .modern-table tbody tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+
+            .modern-table tbody tr:hover {
+                background-color: #f1f1f1;
+            }
+
+        .btn-action {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-buy {
+            background-color: #28a745;
+        }
+
+            .btn-buy:hover {
+                background-color: #218838;
+            }
+
+        .btn-cancel {
+            background-color: #dc3545;
+        }
+
+            .btn-cancel:hover {
+                background-color: #c82333;
+            }
+
+        .secondary-section {
+            margin-top: 30px;
+        }
+
+        .section-divider td {
+            background-color: #343a40;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .secondary-header {
+            background-color: beige;
+            color: black;
+            font-weight: bold;
+        }
+
+        .second-table {
+            margin-top: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 60%;
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: darkcyan;
+            background-color: lightgray;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">
+        DBstok Stok Ürün Listesi    
+    </div>
+
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Ürün Adı</th>
+                    <th>Marka</th>
+                    <th>Fiyat</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var urun in Model)
+                {
+                    <tr>
+                        <td>@urun.UrunAd</td>
+                        <td>@urun.Marka</td>
+                        <td>@urun.Fiyat ₺</td>
+                        <td>
+                            <a href="@Url.Action("SatınAl", "User", new { id = urun.UrunID })" class="btn-action btn-buy"> Satın Al</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+
+
+
+    </div>
+
+    <div class="second-table">
+
+
+        <table class="modern-table">
+
+            <tbody class="secondary-section" style="margin-top:30px">
+                <tr class="section-divider">
+                    <td colspan="4">Satın Alınanlar</td>
+                </tr>
+                <tr class="secondary-header">
+                    <td>Ürün ID</td>
+               
+                    <td>Fiyat</td>
+                    <td>İşlem</td>
+                </tr>
+                @if (ViewBag.Satıslar != null)
+                {
+                    foreach (var satis in ViewBag.Satıslar)
+                    {
+                        <tr>
+                            <td>@satis.UrunID</td>
+                          
+                            <td>@satis.Fiyat</td>
+                            <td><a href="@Url.Action("İade", "User", new { id = satis.SatisID })" class="btn-action btn-cancel">İade Et</a></td>
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+</body>
+</html>

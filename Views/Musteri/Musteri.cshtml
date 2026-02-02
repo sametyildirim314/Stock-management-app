@@ -1,0 +1,31 @@
+﻿
+@using DBStok.Models.Entity;
+@model List<Musteri>
+
+@{
+    ViewBag.Title = "Musteri";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<table class="table table-bordered">
+    <tr>
+        <td>Musteri ID</td>
+        <td>Musteri Ad</td>
+        <td>Musteri Soyad</td>
+        <td>Sil</td>
+        <td>Güncelle</td>
+    </tr>
+    <tbody>
+        @foreach(var musteri in Model)
+            {
+            <tr>
+                <td>@musteri.MusteriID</td>
+                <td>@musteri.MusteriAd </td>
+                <td>@musteri.MusteriSoyad </td>
+                <td><a href="@Url.Action("Sil","Musteri" , new {id=musteri.MusteriID})" class="btn btn-danger">Sil</a> </td>
+                <td><a href="@Url.Action("Guncelle","Musteri" , new {id=musteri.MusteriID})" class="btn btn-warning" class="btn btn-success">Güncelle</a> </td>
+            </tr>
+            }
+    </tbody>
+</table>
+<a href="@Url.Action("YeniMusteri", "Musteri")" class="btn btn-primary">Müşteri Ekle</a>

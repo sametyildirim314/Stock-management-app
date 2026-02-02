@@ -1,0 +1,65 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Stok Uygulaması</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #DBBE96 0%, #DAA520 100%);
+            /* #DBBE96: Koyu/Sıcak Kum Beji */
+            /* #DAA520: Goldenrod (Altın Başak) rengi - neon sarıdan çok daha modern */
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #222 !important;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand, .nav > li > a {
+            color: gray !important;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+            .navbar-brand:hover, .nav > li > a:hover {
+                color: #ffd700 !important;
+            }
+
+        .container {
+            background: lightgray;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+            padding: 32px 24px;
+            margin-top: 32px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Stock App</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li><a href="/Kategori/Index">Kategoriler</a></li>
+                <li><a href="/Urun/Index">Ürünler</a></li>
+                <li><a href="/Musteri/Musteri">Müşteriler</a></li>
+                <li><a href="#">Satışlar</a></li>
+                <li><a href="#">Yardım</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>

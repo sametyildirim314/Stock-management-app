@@ -1,0 +1,41 @@
+﻿@using DBStok.Models.Entity
+
+@model List<Urunler>
+
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_MainLayout.cshtml" ;
+
+    // back
+}
+
+<table class="table table-bordered"  style="padding:10px">
+    <tr>
+        <td>Urun ID</td>
+        <td> Urun Adı</td>
+        <td>Marka</td>
+        <td>Kategori</td>
+        <td>Fiyat</td>
+        <td>Stok</td>
+        <td>Sil</td>
+        <td>Güncelle</td>
+    </tr>
+        <tbody>
+            @foreach (var urun in Model)
+            {
+        <tr>
+            <td> @urun.UrunID </td>
+            <td> @urun.UrunAd </td>
+            <td> @urun.Marka </td>
+            <td> @(urun.Kategori != null ? urun.Kategori.KategoriAd : "-") </td>
+            <td> @urun.Fiyat </td>
+            <td> @urun.Stok </td>
+            <td> <a href="@Url.Action("Sil", "Urun", new { id = urun.UrunID })" class="btn btn-danger">Sil</a></td>
+            <td><a href="@Url.Action("Guncelle", "Urun", new { id = urun.UrunID })" class="btn btn-success">Güncelle</a> </td>
+
+        </tr>
+        }
+   
+</table>
+<a href="@Url.Action("YeniUrun", "Urun")" class="btn btn-primary">Ürün Ekle</a>

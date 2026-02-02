@@ -1,0 +1,35 @@
+﻿
+@using DBStok.Models.Entity
+
+@model List<Kategori>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<table class="table table-bordered">
+    <tr>
+        <td> Kategori ID </td>
+        <td> Kategori Adı </td>
+        <td> Sil </td>
+        <td> Güncelle</td>
+
+
+    </tr>
+    <tbody>
+        @foreach (var kategori in Model)
+        {
+            <tr>
+                <td> @kategori.KategoriID </td>
+                <td> @kategori.KategoriAd </td>
+                <td>
+                    <a href="@Url.Action("Sil", "Kategori", new { id = kategori.KategoriID })" class="btn btn-danger">Sil</a>
+                </td>
+                <td><a href="@Url.Action("KtgGüncelle", "Kategori", new { id = kategori.KategoriID })" class="btn btn-warning">Güncelle</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a href="@Url.Action("YeniKategori", "Kategori")" class="btn btn-primary">Kategori Ekle</a>
+
